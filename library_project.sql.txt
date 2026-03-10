@@ -1,0 +1,64 @@
+CREATE DATABASE LibraryDB;
+USE LibraryDB;
+CREATE TABLE Books (
+    BookID INT PRIMARY KEY,
+    Title VARCHAR(100),
+    Author VARCHAR(100),
+    Category VARCHAR(50),
+    AvailableCopies INT
+);
+INSERT INTO Books VALUES
+(1,'Database System','Navathe','Education',5),
+(2,'Python Basics','John','Programming',3),
+(3,'Java Programming','James','Programming',4);
+CREATE TABLE Members (
+MemberID INT PRIMARY KEY,
+Name VARCHAR(100),
+Email VARCHAR(100),
+JoinDate DATE
+);
+CREATE TABLE Borrow (
+BorrowID INT FOREIGN KEY,
+MemberID INT,
+BookID INT,
+BorrowDate DATE,
+ReturnDate DATE,
+FOREIGN KEY (MemberID) REFERENCES Members(MemberID),
+FOREIGN KEY (BookID) REFERENCES Books(BookID)
+);
+INSERT INTO Members VALUES
+(101,'Arun','arun@gmail.com','2024-01-10'),
+(102,'Priya','priya@gmail.com','2024-02-05'),
+(103,'Rahul','rahul@gmail.com','2024-02-20');
+INSERT INTO Borrow VALUES
+(1,101,2,'2024-03-01','2024-03-10'),
+(2,102,1,'2024-03-05',NULL),
+(3,103,3,'2024-03-07',NULL);
+select * from books;
+select* from Members; 
+select * from borrow;
+SELECT Members.Name, Books.Title, Borrow.BorrowDate
+FROM Borrow
+JOIN Members ON Borrow.MemberID = Members.MemberID
+JOIN Books ON Borrow.BookID = Books.BookID;
+SELECT Title
+FROM Books
+WHERE AvailableCopies > 0;
+SELECT *
+FROM Books
+WHERE Category = 'Programming';
+SELECT COUNT(*) AS TotalBooks
+FROM Books;
+SELECT COUNT(*) AS TotalMembers
+FROM Members;
+UPDATE Borrow
+SET ReturnDate = '2024-03-20'
+WHERE BorrowID = 2;
+DELETE FROM Members
+WHERE MemberID = 104;
+CREATE VIEW BorrowDetails AS
+SELECT Members.Name, Books.Title, Borrow.BorrowDate, Borrow.ReturnDate
+FROM Borrow
+JOIN Members ON Borrow.MemberID = Members.MemberID
+JOIN Books ON Borrow.BookID = Books.BookID;
+SELECT * FROM BorrowDetails;
